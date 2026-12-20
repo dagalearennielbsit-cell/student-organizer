@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100820">
+<title>RENREN Student Organizer</title>
+<style>
+:root{--bg:#0b0714;--panel:#19112a;--panel2:#24183b;--line:#67439b;--purple:#b58aff;--pink:#ed8cff;--txt:#f8f3ff;--muted:#bbaed0;--green:#8fe0ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#2b1746 0,transparent 40%),var(--bg);color:var(--txt);font-family:Arial,system-ui,sans-serif;padding:14px 12px 40px}.app{max-width:850px;margin:auto}
+header{padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#2b1745,#151023);box-shadow:0 8px 28px #0005}header .small{font-size:11px;letter-spacing:2px;color:var(--pink);font-weight:bold}h1{font-size:clamp(27px,7vw,42px);margin:8px 0 4px}header p{color:var(--muted);margin:0;font-size:14px}.semester{display:inline-block;margin-top:13px;border:1px solid #8b61bd;border-radius:30px;padding:6px 11px;font-size:12px;color:#e4d3ff}
+nav{display:flex;gap:7px;overflow:auto;margin:13px 0}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:11px;padding:11px 14px;font-weight:bold}.tab.active{background:var(--purple);color:#170d25;border-color:var(--purple)}
+.panel{display:none;background:linear-gradient(160deg,#1c142d,#120d1d);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}.panel.active{display:block}h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stat{background:var(--panel2);border:1px solid #4c356d;border-radius:13px;padding:11px}.stat b{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.daytabs{display:flex;gap:6px;overflow:auto;margin:10px 0 13px}.day{border:1px solid #62438a;background:#24183b;color:var(--txt);padding:9px 12px;border-radius:9px;font-weight:bold}.day.selected{background:var(--purple);color:#160c22}
+.class{display:grid;grid-template-columns:115px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #39294e}.class:last-child{border:0}.time{font-size:12px;font-weight:bold;color:#d6baff}.code{font-weight:bold}.subject{font-size:13px;margin-top:4px}.type{display:inline-block;margin-top:5px;padding:3px 7px;border:1px solid #725198;border-radius:7px;color:#dfcbff;font-size:10px}.room{font-size:11px;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #39294e;vertical-align:top}th{color:#d7baff;font-size:11px}td:first-child{font-weight:bold;color:#e3d0ff;white-space:nowrap}.weekrow:nth-child(even){background:#ffffff08}
+.task{display:flex;align-items:flex-start;gap:10px;padding:11px 9px;border:1px solid #3e2d57;background:#211735;border-radius:10px;margin:8px 0}.task input{width:19px;height:19px;accent-color:#b58aff;flex-shrink:0}.task label{flex:1;font-size:14px;line-height:1.35}.task.done label{text-decoration:line-through;color:#9688a9}.remove{background:none;border:0;color:#ff9bc5;font-size:20px;padding:0 4px}
+.progress{height:9px;background:#39284e;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#9466e8,#e879f9);transition:width .2s}
+.addline{display:flex;gap:7px;margin-top:12px}input[type=text],input[type=date]{background:#100b1b;border:1px solid #67439b;border-radius:9px;color:var(--txt);padding:11px;font-size:14px;min-width:0;width:100%}.addbtn{background:var(--purple);border:0;border-radius:9px;color:#160d22;font-size:20px;font-weight:bold;padding:0 15px}
+.goal{display:flex;gap:9px;align-items:center;margin:10px 0}.goal input{accent-color:#b58aff}.goal label{font-size:14px;flex:1}
+.assignment{display:flex;justify-content:space-between;gap:8px;background:#211735;padding:11px;border-radius:10px;margin:8px 0}.assignment small{display:block;color:var(--muted);margin-top:4px}
+.note{border-left:3px solid var(--pink);padding:9px 11px;background:#2a1a3a;border-radius:5px;color:#e9dcf7;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#8f80a5;font-size:11px;padding:15px}
+@media(max-width:520px){.class{grid-template-columns:100px 1fr}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:20px}th,td{padding:9px 5px}}
+</style>
+</head>
+<body><main class="app">
+<header><div class="small">PLAN • STUDY • WORK • REST • GROW</div><h1>RENREN STUDENT<br>ORGANIZER ✦</h1><p>Your school schedule and daily checklist in one place.</p><div class="semester">SY 2026–2027 · 2ND SEMESTER</div></header>
+<div class="stats"><div class="stat"><b id="statClasses">0</b><span>Classes selected day</span></div><div class="stat"><b id="statTasks">0/10</b><span>Tasks completed today</span></div><div class="stat"><b id="statPercent">0%</b><span>Daily progress</span></div></div>
+<nav><button class="tab active" data-tab="daily">Daily view</button><button class="tab" data-tab="weekly">Full class schedule</button><button class="tab" data-tab="tasks">My checklist</button><button class="tab" data-tab="goals">Goals & assignments</button></nav>
+<section class="panel active" id="daily"><h2>📅 Daily Class Schedule</h2><div class="muted" id="dateLabel"></div><div class="daytabs" id="dayTabs"></div><div id="dayClasses"></div><div class="note">Room for all listed classes: LMS, based on your registration screenshot.</div></section>
+<section class="panel" id="weekly"><h2>🎓 Complete Weekly Class Schedule</h2><p class="muted">All subjects, class times, and lecture/lab details from your registration.</p><div style="overflow-x:auto"><table><thead><tr><th>DAY</th><th>TIME</th><th>SUBJECT</th><th>TYPE</th></tr></thead><tbody id="weeklyBody"></tbody></table></div></section>
+<section class="panel" id="tasks"><h2>☑️ Daily Checklist</h2><div class="muted">Check each item when you finish it.</div><div class="progress"><div class="fill" id="progressFill"></div></div><div class="muted" id="progressLabel">0 of 10 completed</div><div id="taskList"></div><div class="addline"><input id="taskInput" type="text" placeholder="Add your own daily task"><button class="addbtn" id="addTask">+</button></div><button class="tab" id="resetTasks" style="margin-top:12px">Reset today's checklist</button></section>
+<section class="panel" id="goals"><h2>🎯 My Goals</h2><div id="goalList"></div><div class="addline"><input id="goalInput" type="text" placeholder="Add a goal"><button class="addbtn" id="addGoal">+</button></div><h2 style="margin-top:22px">📝 Assignments & Deadlines</h2><div id="assignmentList"></div><div class="addline"><input id="assignmentInput" type="text" placeholder="Subject / assignment name"><button class="addbtn" id="addAssignment">+</button></div><div style="margin-top:8px"><input type="date" id="deadlineInput" aria-label="Assignment deadline"></div></section>
+<footer>RENREN STUDENT ORGANIZER · Data is saved in this browser on this device.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const schedule=[
+{day:"Monday",time:"7:00 PM – 8:00 PM",code:"APPDEVT",subject:"Application Development and Emerging Technologies",type:"Lecture"},
+{day:"Monday",time:"8:00 PM – 9:30 PM",code:"APPDEVT",subject:"Application Development and Emerging Technologies",type:"Laboratory"},
+{day:"Tuesday",time:"7:00 PM – 10:00 PM",code:"INFSEC1",subject:"Information Assurance and Security 1",type:"Lecture"},
+{day:"Thursday",time:"7:00 PM – 8:00 PM",code:"APPDEVT",subject:"Application Development and Emerging Technologies",type:"Lecture"},
+{day:"Thursday",time:"8:00 PM – 9:30 PM",code:"APPDEVT",subject:"Application Development and Emerging Technologies",type:"Laboratory"},
+{day:"Friday",time:"5:30 PM – 8:30 PM",code:"PROJMIT",subject:"Project Management in IT",type:"Lecture"},
+{day:"Saturday",time:"7:00 AM – 10:00 AM",code:"CAPSTR1",subject:"Capstone Project and Research 1",type:"Lecture"},
+{day:"Saturday",time:"10:00 AM – 1:00 PM",code:"ITELEC3",subject:"IT Professional Elective 3",type:"Lecture"},
+{day:"Saturday",time:"2:00 PM – 5:00 PM",code:"GENED03",subject:"The Contemporary World",type:"Lecture"},
+{day:"Sunday",time:"1:00 PM – 4:00 PM",code:"ITELEC2",subject:"IT Professional Elective 2",type:"Laboratory"},
+{day:"Sunday",time:"4:00 PM – 6:00 PM",code:"ITELEC2",subject:"IT Professional Elective 2",type:"Lecture"}
+];
+const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const dayShort=["MON","TUE","WED","THU","FRI","SAT","SUN"];
+const today=days[new Date().getDay()===0?6:new Date().getDay()-1];
+let chosen=today;
+const dateKey=new Date().toLocaleDateString("en-CA");
+const defaultTasks=["Gumising at ayusin ang higaan","Maligo at mag-toothbrush","Kumain ng breakfast, lunch at dinner","Uminom ng sapat na tubig","Mag-Foodpanda kung walang conflict sa klase","Mag-aral kahit 1 hour","Tapusin ang school assignments","Maglaan ng oras sa exercise","Maglinis ng gamit at kwarto","Magpahinga at matulog"];
+function read(k,f){try{const x=localStorage.getItem(k);return x?JSON.parse(x):f}catch(e){return f}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let tasks=read("renren_daily_"+dateKey,defaultTasks.map((text,i)=>({id:i+1,text,done:false})));
+let goals=read("renren_goals",["Complete school requirements","Do at least 3 study sessions","Earn from Foodpanda when available","Stay healthy and positive","Get enough sleep"].map((text,i)=>({id:i+1,text,done:false})));
+let assignments=read("renren_assignments",[]);
+const $=id=>document.getElementById(id);
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderDayTabs(){$("dayTabs").innerHTML=days.map((d,i)=>`<button class="day ${d===chosen?"selected":""}" data-day="${d}">${dayShort[i]}</button>`).join("");document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{chosen=b.dataset.day;renderDayTabs();renderDay()}))}
+function renderDay(){const list=schedule.filter(c=>c.day===chosen);$("statClasses").textContent=list.length;$("dayClasses").innerHTML=list.length?list.map(c=>`<div class="class"><div class="time">${c.time}</div><div><div class="code">${c.code}</div><div class="subject">${c.subject}</div><span class="type">${c.type}</span><div class="room">📍 LMS</div></div></div>`).join(""):`<p class="muted" style="padding:12px 0">No classes scheduled on ${chosen}. Use this day for study, errands, or rest. ✨</p>`}
+function renderWeekly(){$("weeklyBody").innerHTML=days.map(d=>{const rows=schedule.filter(c=>c.day===d);if(!rows.length)return `<tr class="weekrow"><td>${d}</td><td colspan="3" style="color:#9ee6b2">No class</td></tr>`;return rows.map((c,i)=>`<tr class="weekrow">${i===0?`<td rowspan="${rows.length}">${d}</td>`:""}<td>${c.time}</td><td><b>${c.code}</b><br>${c.subject}</td><td>${c.type}</td></tr>`).join("")}).join("")}
+function renderTasks(){const n=tasks.filter(t=>t.done).length,p=tasks.length?Math.round(n/tasks.length*100):0;$("statTasks").textContent=n+"/"+tasks.length;$("statPercent").textContent=p+"%";$("progressFill").style.width=p+"%";$("progressLabel").textContent=`${n} of ${tasks.length} completed`;$("taskList").innerHTML=tasks.map(t=>`<div class="task ${t.done?"done":""}"><input type="checkbox" id="t${t.id}" ${t.done?"checked":""}><label for="t${t.id}">${safe(t.text)}</label><button class="remove" data-remove-task="${t.id}" aria-label="Delete task">×</button></div>`).join("");tasks.forEach(t=>$("t"+t.id).addEventListener("change",e=>{t.done=e.target.checked;write("renren_daily_"+dateKey,tasks);renderTasks()}));document.querySelectorAll("[data-remove-task]").forEach(b=>b.addEventListener("click",()=>{tasks=tasks.filter(t=>t.id!=b.dataset.removeTask);write("renren_daily_"+dateKey,tasks);renderTasks()}))}
+function renderGoals(){$("goalList").innerHTML=goals.map(g=>`<div class="goal"><input type="checkbox" id="g${g.id}" ${g.done?"checked":""}><label for="g${g.id}">${safe(g.text)}</label><button class="remove" data-remove-goal="${g.id}">×</button></div>`).join("");goals.forEach(g=>$("g"+g.id).addEventListener("change",e=>{g.done=e.target.checked;write("renren_goals",goals);renderGoals()}));document.querySelectorAll("[data-remove-goal]").forEach(b=>b.addEventListener("click",()=>{goals=goals.filter(g=>g.id!=b.dataset.removeGoal);write("renren_goals",goals);renderGoals()}))}
+function renderAssignments(){$("assignmentList").innerHTML=assignments.length?assignments.map(a=>`<div class="assignment"><div><b>${safe(a.text)}</b><small>${a.date?"Deadline: "+safe(a.date):"No deadline added"}</small></div><button class="remove" data-remove-assignment="${a.id}">×</button></div>`).join(""):'<p class="muted">No assignments added yet.</p>';document.querySelectorAll("[data-remove-assignment]").forEach(b=>b.addEventListener("click",()=>{assignments=assignments.filter(a=>a.id!=b.dataset.removeAssignment);write("renren_assignments",assignments);renderAssignments()}))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))}));
+$("addTask").addEventListener("click",()=>{const v=$("taskInput").value.trim();if(!v)return;tasks.push({id:Date.now(),text:v,done:false});$("taskInput").value="";write("renren_daily_"+dateKey,tasks);renderTasks()});
+$("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("addTask").click()});
+$("resetTasks").addEventListener("click",()=>{if(confirm("Reset today's checklist?")){tasks=defaultTasks.map((text,i)=>({id:i+1,text,done:false}));write("renren_daily_"+dateKey,tasks);renderTasks()}});
+$("addGoal").addEventListener("click",()=>{const v=$("goalInput").value.trim();if(!v)return;goals.push({id:Date.now(),text:v,done:false});$("goalInput").value="";write("renren_goals",goals);renderGoals()});
+$("goalInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("addGoal").click()});
+$("addAssignment").addEventListener("click",()=>{const v=$("assignmentInput").value.trim();if(!v)return;assignments.push({id:Date.now(),text:v,date:$("deadlineInput").value});$("assignmentInput").value="";$("deadlineInput").value="";write("renren_assignments",assignments);renderAssignments()});
+$("assignmentInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("addAssignment").click()});
+$("dateLabel").textContent=new Intl.DateTimeFormat("en-PH",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date());
+renderDayTabs();renderDay();renderWeekly();renderTasks();renderGoals();renderAssignments();
+})();
+</script></body></html>
